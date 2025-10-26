@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor provider - BD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.min.css">
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+<header class="bg-gradient-to-r from-blue-100 to-blue-50 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16 relative">
+
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center gap-2">
+        <img src="logo-removebg-preview.png" class="logo" alt="Logo">
+      </div>
+
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Home</a>
+        <a href="tution.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Tution Boards</a>
+        <a href="about.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">About</a>
+        <a href="tutor.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Our Tutors</a>
+        <a href="gallery.html" class="text-gray-700 hover:text-blue-600 transition font-medium text-sm">Galleries</a>
+      </nav>
+
+      <!-- Auth Buttons (Always Visible Outside Menu) -->
+      <div class="flex items-center gap-3">
+        <a href="login.html" class="px-3 py-1.5 text-gray-700 font-medium text-sm hover:text-blue-600 transition">
+          Log In
+        </a>
+        <a href="signup.html" class="px-3 py-1.5 bg-blue-500 text-white font-medium text-sm rounded-lg hover:bg-blue-600 transition">
+          Sign Up
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="hamburger" class="hamburger md:hidden flex flex-col gap-1.5 cursor-pointer absolute right-0 top-5 mr-2">
+        <span class="line1 w-6 h-0.5 bg-gray-800 block"></span>
+        <span class="line2 w-6 h-0.5 bg-gray-800 block"></span>
+        <span class="line3 w-6 h-0.5 bg-gray-800 block"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav id="mobileMenu" class="hidden md:hidden fixed left-0 top-16 w-full bg-white shadow-lg z-10">
+    <div class="px-4 py-4 space-y-3">
+      <a href="index.html" class="block text-gray-700 hover:text-blue-600 transition font-medium py-2">Home</a>
+      <a href="tution.html" class="block text-gray-700 hover:text-blue-600 transition font-medium py-2">Tution Boards</a>
+      <a href="about.html" class="block text-gray-700 hover:text-blue-600 transition font-medium py-2">About</a>
+      <a href="tutor.html" class="block text-gray-700 hover:text-blue-600 transition font-medium py-2">Our Tutors</a>
+      <a href="gallery.html" class="block text-gray-700 hover:text-blue-600 transition font-medium py-2">Galleries</a>
+    </div>
+  </nav>
+</header>
+
+<!-- JS for Menu Toggle -->
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  hamburger.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+</script>
+
+
+
+  <div class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      
+      <!-- Left Side - Image -->
+      <div class="hidden md:flex justify-center">
+        <img src="https://tutorprovide.com/assets/register-CoqQKL-U.png" alt="Welcome" class="w-full max-w-md rounded-lg">
+      </div>
+
+      <!-- Right Side - Registration Form -->
+      <div class="bg-white rounded-2xl shadow-lg p-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Welcome</h1>
+        <p class="text-gray-600 mb-6">Please <span class="text-orange-600 font-semibold">Register</span> with the required information.</p>
+
+        <!-- Role Selection -->
+        <div class="mb-8">
+          <p class="text-sm font-semibold text-gray-700 mb-4">Choose Yourself</p>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="role" value="guardian" checked class="w-4 h-4">
+              <div class="flex items-center gap-2">
+                <img src="https://tutorprovide.com/assets/gurdian-qZ8bYXOc.png" alt="Guardian" class="w-10 h-13 rounded-full">
+                <span class="text-gray-700 font-medium">Guardian</span>
+              </div>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="role" value="tutor" class="w-4 h-4">
+              <div class="flex items-center gap-2">
+                <img src="https://tutorprovide.com/assets/tutor-BHAB1J5X.png" alt="Tutor" class="w-10 h-13 rounded-full">
+                <span class="text-gray-700 font-medium">Tutor</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Registration Form -->
+        <h2 class="text-2xl font-bold text-orange-600 mb-6">Registration Form</h2>
+
+        <form id="registerForm" class="space-y-5" novalidate>
+          <!-- Name -->
+          <div>
+            <input id="name" type="text" placeholder="Full Name" class="w-full px-4 py-3 border-2 border-orange-300 rounded-lg focus:outline-none focus:border-orange-500" required>
+            <p id="nameError" class="text-red-500 text-sm mt-1 hidden"></p>
+          </div>
+
+          <!-- Phone -->
+          <div>
+            <div class="flex gap-2">
+              <span class="flex items-center px-3 bg-gray-100 rounded-lg text-gray-600 font-medium">+88</span>
+              <input id="phone" type="tel" placeholder="01xxxxxxxxx" class="flex-1 px-4 py-3 border-2 border-orange-300 rounded-lg focus:outline-none focus:border-orange-500" required>
+            </div>
+            <p id="phoneError" class="text-red-500 text-sm mt-1 hidden"></p>
+          </div>
+
+          <!-- Gender -->
+          <div>
+            <select id="gender" class="w-full px-4 py-3 border-2 border-orange-300 rounded-lg focus:outline-none focus:border-orange-500 text-gray-600" required>
+              <option value="">Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+            <p id="genderError" class="text-red-500 text-sm mt-1 hidden"></p>
+          </div>
+
+          <!-- Password -->
+          <div class="relative">
+            <input id="password" type="password" placeholder="Password" minlength="6" class="w-full px-4 py-3 border-2 border-orange-300 rounded-lg focus:outline-none focus:border-orange-500" required>
+            <i class="ri-eye-line absolute right-3 top-3.5 text-gray-400 cursor-pointer toggle-password" data-target="password"></i>
+            <p id="passwordError" class="text-red-500 text-sm mt-1 hidden"></p>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="relative">
+            <input id="confirmPassword" type="password" placeholder="Confirm Password" class="w-full px-4 py-3 border-2 border-orange-300 rounded-lg focus:outline-none focus:border-orange-500" required>
+            <i class="ri-eye-line absolute right-3 top-3.5 text-gray-400 cursor-pointer toggle-password" data-target="confirmPassword"></i>
+            <p id="confirmError" class="text-red-500 text-sm mt-1 hidden"></p>
+          </div>
+
+          <!-- Terms -->
+          <div class="flex items-center gap-2 pt-2">
+            <input type="checkbox" id="terms" class="w-4 h-4 rounded" required>
+            <label for="terms" class="text-sm text-gray-700">
+              I agree to <a href="#" class="text-orange-600 hover:text-orange-700 font-semibold">Terms & Conditions</a>
+            </label>
+          </div>
+          <p id="termsError" class="text-red-500 text-sm mt-1 hidden"></p>
+
+          <!-- Sign Up (A tag acting as button) -->
+          <a href="#" id="signUpBtn" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition mt-4 text-center block">
+            Sign Up
+          </a>
+        </form>
+
+        <!-- Login Link -->
+        <p class="text-center text-gray-600 mt-6">
+          Already have an account? 
+          <a href="login.html" class="text-orange-600 hover:text-orange-700 font-bold">Login now</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Password show/hide
+    document.querySelectorAll('.toggle-password').forEach(icon => {
+      icon.addEventListener('click', () => {
+        const target = document.getElementById(icon.dataset.target);
+        const isHidden = target.type === 'password';
+        target.type = isHidden ? 'text' : 'password';
+        icon.classList.toggle('ri-eye-line', !isHidden);
+        icon.classList.toggle('ri-eye-off-line', isHidden);
+      });
+    });
+
+    // Validation on Sign Up click
+    document.getElementById('signUpBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+
+      let valid = true;
+      const name = document.getElementById('name');
+      const phone = document.getElementById('phone');
+      const gender = document.getElementById('gender');
+      const password = document.getElementById('password');
+      const confirmPassword = document.getElementById('confirmPassword');
+      const terms = document.getElementById('terms');
+
+      const phoneRegex = /^(01)[0-9]{9}$/;
+
+      // Reset errors
+      document.querySelectorAll('p[id$="Error"]').forEach(p => p.classList.add('hidden'));
+
+      // Validate name
+      if (name.value.trim() === '') {
+        showError('nameError', 'Name is required');
+        valid = false;
+      }
+
+      // Validate phone
+      if (!phoneRegex.test(phone.value.trim())) {
+        showError('phoneError', 'Enter a valid Bangladeshi number (01xxxxxxxxx)');
+        valid = false;
+      }
+
+      // Validate gender
+      if (gender.value === '') {
+        showError('genderError', 'Please select your gender');
+        valid = false;
+      }
+
+      // Validate password
+      if (password.value.trim().length < 6) {
+        showError('passwordError', 'Password must be at least 6 characters');
+        valid = false;
+      }
+
+      // Confirm password
+      if (confirmPassword.value !== password.value || confirmPassword.value === '') {
+        showError('confirmError', 'Passwords do not match');
+        valid = false;
+      }
+
+      // Terms
+      if (!terms.checked) {
+        showError('termsError', 'You must agree to the Terms & Conditions');
+        valid = false;
+      }
+
+      if (valid) {
+        const hashed = btoa(password.value);
+        console.log('Registration Data:', {
+          name: name.value,
+          phone: phone.value,
+          gender: gender.value,
+          hashedPassword: hashed
+        });
+        // redirect only if valid
+        window.location.href = "otp.html";
+      }
+    });
+
+    function showError(id, message) {
+      const el = document.getElementById(id);
+      el.textContent = message;
+      el.classList.remove('hidden');
+    }
+  </script>
+
+
+
+<!-- Footer Section -->
+<footer class="bg-[#1b0f08] text-gray-300 py-12 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+    
+    <!-- Left: About -->
+    <div>
+      <div class="flex items-center mb-4">
+        <img src="logo.png" alt="Tutor Provide Logo" class="w-45 h-12 mr-2">
+        <div>
+          <h2 class="text-xl font-bold text-white">Tutor Provide</h2>
+          <p class="text-sm text-gray-400">Find, Learn & Grow</p>
+        </div>
+      </div>
+      <p class="text-sm leading-relaxed">
+        Tutor Provide – Fast, Reliable, and Personalized Tutor Matching Platform.
+        We connect students with qualified & verified tutors within 24 hours, ensuring a seamless learning experience.
+        With a network of 200,000+ tutors and 80,000+ guardians, we provide a safe and trusted way to find the perfect mentor for success.
+      </p>
+    </div>
+
+    <!-- Middle: Address -->
+    <div>
+      <h3 class="text-orange-400 text-lg font-bold mb-4">ADDRESS</h3>
+      <p class="mb-2">Mirpur, Dhaka</p>
+      <p class="mb-2"><i class="ri-phone-line text-orange-400"></i> +8801738088205</p>
+      <p class="mb-2"><i class="ri-mail-line text-orange-400"></i> tutorbangladesh6@gmail.com</p>
+      <p class="mb-2">Trade licence No: <span class="text-gray-400">TRAD/DNCC/004085/2024</span></p>
+      <p class="mb-6">TIN: <span class="text-gray-400">126500475731</span></p>
+
+      <!-- Social Icons -->
+      <div class="flex gap-4">
+        <a href="#" class="text-blue-400 hover:text-blue-500 text-xl"><i class="ri-facebook-fill"></i></a>
+        <a href="#" class="text-sky-400 hover:text-sky-500 text-xl"><i class="ri-twitter-fill"></i></a>
+        <a href="#" class="text-blue-600 hover:text-blue-700 text-xl"><i class="ri-linkedin-fill"></i></a>
+        <a href="#" class="text-red-500 hover:text-red-600 text-xl"><i class="ri-youtube-fill"></i></a>
+        <a href="#" class="text-pink-500 hover:text-pink-600 text-xl"><i class="ri-instagram-fill"></i></a>
+      </div>
+    </div>
+
+    <!-- Right: Quick Links -->
+    <div>
+      <h3 class="text-orange-400 text-lg font-bold mb-4">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a href="#" class="hover:text-white transition">Our Tutors</a></li>
+        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+        <li><a href="#" class="hover:text-white transition">Our Team</a></li>
+        <li><a href="#" class="hover:text-white transition">Our Mission Vision</a></li>
+        <li><a href="#" class="hover:text-white transition">Login</a></li>
+        <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+        <li><a href="#" class="hover:text-white transition">Privacy & Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom Line -->
+  <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-400">
+    Copyright © 2025 
+    <span class="text-white font-medium">tutorprovide.com</span> All Rights Reserved
+  </div>
+</footer>
+
+<!-- Remix Icon CDN -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<script>
+const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let isOpen = false;
+
+        hamburger.addEventListener('click', () => {
+            isOpen = !isOpen;
+            hamburger.classList.toggle('active');
+            
+            if (isOpen) {
+                mobileMenu.classList.remove('hidden', 'menu-exit');
+                mobileMenu.classList.add('menu-enter');
+            } else {
+                mobileMenu.classList.remove('menu-enter');
+                mobileMenu.classList.add('menu-exit');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            }
+        });
+
+        // Close menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isOpen = false;
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('menu-enter');
+                mobileMenu.classList.add('menu-exit');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            });
+        });
+
+</script>
+
+ <script>
+        function openFilterModal() {
+            document.getElementById('filterModal').classList.remove('hidden');
+        }
+
+        function closeFilterModal() {
+            document.getElementById('filterModal').classList.add('hidden');
+        }
+
+        function applyFilter() {
+            console.log('[v0] Filter applied');
+            closeFilterModal();
+        }
+
+        function clearFilter() {
+            console.log('[v0] Filter cleared');
+            document.querySelectorAll('input, select').forEach(el => {
+                if (el.type === 'date') el.value = '';
+                else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+            });
+        }
+
+        function goToDetail(jobId) {
+            window.location.href = `job-detail.html?id=${jobId}`;
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('filterModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFilterModal();
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
